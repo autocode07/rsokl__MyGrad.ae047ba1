@@ -9,7 +9,7 @@ from mygrad.tensor_base import Tensor
 __all__ = ["conv_nd"]
 
 
-class ConvND(Operation):
+class ConvND():
     scalar_only = True
 
     def __call__(self, x, w, *, stride, padding=0, dilation=1):
