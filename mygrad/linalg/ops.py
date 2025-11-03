@@ -15,20 +15,6 @@ __all__ = ["MatMul", "EinSum"]
 class MatMul(BroadcastableOp):
     scalar_only = True
 
-    def __call__(self, a, b):
-        """ f(a) -> matmul(a, b)
-
-            Parameters
-            ----------
-            a : mygrad.Tensor
-            b : mygrad.Tensor
-
-            Returns
-            -------
-            numpy.ndarray"""
-        self.variables = (a, b)
-        return np.matmul(a.data, b.data)
-
     def backward_var(self, grad, index, **kwargs):
         a, b = (i.data for i in self.variables)
 
